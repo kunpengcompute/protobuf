@@ -9,16 +9,21 @@
 | 硬件配置 | 鲲鹏950处理器 | 支持NEON/SVE/SVE2指令集 |
 | 操作系统 | openEuler 22.03 LTS SP3<br>openEuler 24.03 LTS SP3 | Linux发行版 |
 | 编译器 | clang 16.0.6 <br>GCC 12.3.1 | 支持C++23标准 |
-| CMake | 3.15或更高版本 | 构建工具 |
+| CMake | 3.20或更高版本 | 构建工具 |
 | Bazel | 7.0+（可选） | 替代构建系统 |
+
+Protobuf 和 Abseil 要求 CMake 3.16 或更高版本。本指南的测试命令使用了 CMake 3.20 引入的 `ctest --test-dir`，因此完成本指南的构建、安装和测试流程需要 CMake 3.20 或更高版本。
 
 ## 获取代码
 
-运行以下命令获取代码。
+获取上游 Protobuf `v33.0`，下载并应用 BoostKit `master` 分支的鲲鹏优化补丁。
 
 ```bash
-git clone --recursive -b dev_forJD_v33.0 https://gitcode.com/boostkit/protobuf.git
+git clone --recursive -b v33.0 https://github.com/protocolbuffers/protobuf.git
 cd protobuf
+curl -fL https://raw.gitcode.com/boostkit/protobuf/raw/master/kunpeng_opti_v33.0.patch -o ../kunpeng_opti_v33.0.patch
+git apply --check ../kunpeng_opti_v33.0.patch
+git apply ../kunpeng_opti_v33.0.patch
 ```
 
 ## 编译安装
