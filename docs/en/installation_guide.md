@@ -60,6 +60,8 @@ The default compilation supports the generic Arm architecture and is applicable 
 
 Enable SVE2 compilation options to fully leverage the optimized performance of Kunpeng processors.
 
+Use baseline compilation for processors that do not support SVE2.
+
 1. Set the installation directory.
 
    ```bash
@@ -133,6 +135,8 @@ lrwxrwxrwx. 1 user user      26 Mar 20 12:19 libprotobuf-lite.so -> libprotobuf-
 lrwxrwxrwx. 1 user user      21 Mar 20 12:19 libprotobuf.so -> libprotobuf.so.33.0.0
 -rwxr-xr-x. 1 user user 4996960 Mar 20 12:16 libprotobuf.so.33.0.0
 ```
+
+When compiling and linking C++ programs that use Protobuf, use `pkg-config --cflags --libs protobuf` to obtain the required compiler and linker flags. Add `lib/pkgconfig` or `lib64/pkgconfig` under the actual installation directory to `PKG_CONFIG_PATH`. For a complete example, see [Quick Start](./quick_start.md).
 
 ## Running Tests
 
