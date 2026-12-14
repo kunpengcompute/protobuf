@@ -9,16 +9,21 @@ This document describes how to compile and install Kunpeng-optimized Protocol Bu
 | Hardware | Kunpeng 950 processor | Supports the NEON/SVE/SVE2 instruction set. |
 | OS| openEuler 22.03 LTS SP3<br>openEuler 24.03 LTS SP3 | Linux Distribution|
 | Compiler| Clang 16.0.6 <br>GCC 12.3.1 | Supports the C++23 standard.|
-| CMake | 3.15 or later| Build tool|
+| CMake | 3.20 or later| Build tool|
 | Bazel | 7.0+ (optional)| Alternative build system|
+
+Protobuf and Abseil require CMake 3.16 or later. The test commands in this guide use `ctest --test-dir`, introduced in CMake 3.20, so CMake 3.20 or later is required to complete the build, installation, and test steps in this guide.
 
 ## Obtaining Code
 
-Obtain the code.
+Obtain upstream Protobuf `v33.0`, then download and apply the Kunpeng optimization patch from the BoostKit `master` branch.
 
 ```bash
-git clone --recursive -b dev_forJD_v33.0 https://gitcode.com/boostkit/protobuf.git
+git clone --recursive -b v33.0 https://github.com/protocolbuffers/protobuf.git
 cd protobuf
+curl -fL https://raw.gitcode.com/boostkit/protobuf/raw/master/kunpeng_opti_v33.0.patch -o ../kunpeng_opti_v33.0.patch
+git apply --check ../kunpeng_opti_v33.0.patch
+git apply ../kunpeng_opti_v33.0.patch
 ```
 
 ## Compilation and Installation
