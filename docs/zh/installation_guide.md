@@ -65,6 +65,8 @@ git apply ../kunpeng_opti_v33.0.patch
 
 启用SVE2编译选项以充分发挥鲲鹏处理器的优化性能。
 
+不支持 SVE2 的处理器使用基础编译。
+
 1. 设置安装目录。
 
    ```bash
@@ -138,6 +140,8 @@ lrwxrwxrwx. 1 user user      26 Mar 20 12:19 libprotobuf-lite.so -> libprotobuf-
 lrwxrwxrwx. 1 user user      21 Mar 20 12:19 libprotobuf.so -> libprotobuf.so.33.0.0
 -rwxr-xr-x. 1 user user 4996960 Mar 20 12:16 libprotobuf.so.33.0.0
 ```
+
+编译和链接使用 Protobuf 的 C++ 程序时，建议使用 `pkg-config --cflags --libs protobuf` 获取所需的编译和链接参数。请将实际安装目录下的 `lib/pkgconfig` 或 `lib64/pkgconfig` 加入 `PKG_CONFIG_PATH`。完整示例请参见《[快速入门](./quick_start.md)》。
 
 ## 运行测试
 
