@@ -134,7 +134,7 @@ ls -la ${PROTOBUF_INSTALL_DIR}/lib*/libprotobuf*
 
 预期输出如下信息则安装成功。
 
-```ouput
+```output
 lrwxrwxrwx. 1 user user      26 Mar 20 12:19 libprotobuf-lite.so -> libprotobuf-lite.so.33.0.0
 -rwxr-xr-x. 1 user user 1138776 Mar 20 12:16 libprotobuf-lite.so.33.0.0
 lrwxrwxrwx. 1 user user      21 Mar 20 12:19 libprotobuf.so -> libprotobuf.so.33.0.0
