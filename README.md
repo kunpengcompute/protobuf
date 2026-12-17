@@ -1,9 +1,11 @@
 # Protobuf介绍
 
+本文档介绍Protobuf，说明其作为语言中立、平台中立的结构化数据序列化机制的核心优势，涵盖编译器模块与运行时模块、对外核心接口函数以及目录结构、版本说明与文档资源，适用于基于鲲鹏优化的Protobuf进行开发与调试的使用者。
+
 ## 最新消息
 
-- [2026.06.30]：发布V1.0.1版本，新增Map和StringBlock解析优化、C++23 resize_and_overwrite特性支持。
-- [2026.03.30]：发布V1.0.0版本，新增varint packed编解码优化，并使能SIMDUTF校验算法。
+- [2026-06-30]：发布V1.0.1版本，新增Map和StringBlock解析优化、C++23 resize_and_overwrite特性支持。
+- [2026-03-30]：发布V1.0.0版本，新增varint packed编解码优化，并使能SIMDUTF校验算法。
 
 ## 项目简介
 
@@ -197,10 +199,10 @@ protobuf/
 
 |资源名称|资源简介|
 |--|--|
-|[版本说明书](docs/zh/release_notes.md)|提供基于鲲鹏优化的Protobuf每个发布版本的基础信息和特性更新说明。|
-|[快速入门](docs/zh/quick_start.md)|提供基于鲲鹏优化的Protobuf快速上手示例与编译运行说明。|
-|[API参考](docs/zh/api_reference.md)|提供varint编解码优化相关接口说明与函数定义。|
-|[安装指南](docs/zh/installation_guide.md)|提供基于鲲鹏优化后的Protobuf的环境配置与编译安装的详细指导。|
+|《[版本说明书](docs/zh/release_notes.md)》|提供基于鲲鹏优化的Protobuf每个发布版本的基础信息和特性更新说明。|
+|《[快速入门](docs/zh/quick_start.md)》|提供基于鲲鹏优化的Protobuf快速上手示例与编译运行说明。|
+|《[API参考](docs/zh/api_reference.md)》|提供varint编解码优化相关接口说明与函数定义。|
+|《[安装指南](docs/zh/installation_guide.md)》|提供基于鲲鹏优化后的Protobuf的环境配置与编译安装的详细指导。|
 
 ## 免责声明
 
@@ -234,3 +236,9 @@ protobuf/
 Protobuf由华为公司主导贡献。
 
 感谢来自社区的每一个PR，欢迎贡献Protocol Buffers！
+
+## 修订记录
+ 
+| 文档版本 | 发布日期 | 修改说明 |
+| :--- | :--- | :--- |
+| 01 | 2026-06-30 | 第一次正式发布。 |

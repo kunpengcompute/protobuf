@@ -1,5 +1,7 @@
 # API参考
 
+本文档介绍Protobuf鲲鹏优化相关函数，涵盖Varint编解码、Map容器、StringBlock内存与C++23特性支持的函数定义、参数说明和返回值，适用于需要基于鲲鹏平台优化Protobuf性能的用户。
+
 ## 函数说明
 
 Protobuf鲲鹏优化相关函数列表如下。
@@ -348,3 +350,9 @@ bool MessageLite::AppendPartialToString(std::string* output) const;
   uint8_t* start = reinterpret_cast<uint8_t*>(io::mutable_string_data(output) + old_size);
   SerializeToArrayImpl(*this, start, byte_size);
   ```
+
+## 修订记录
+ 
+| 文档版本 | 发布日期 | 修改说明 |
+| :--- | :--- | :--- |
+| 01 | 2026-06-30 | 第一次正式发布。 |
