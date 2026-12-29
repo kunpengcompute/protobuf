@@ -6,8 +6,9 @@
 
 ### 产品版本信息
 
-| 产品名称 | Kunpeng BoostKit |
+| 项目 | 内容 |
 |----------|-----------------|
+| 产品名称 | Kunpeng BoostKit |
 | 产品版本 | 26.1.RC1 |
 | 软件名称 | Protobuf（Kunpeng Protobuf优化版） |
 | 软件版本 | V1.0.1 |
