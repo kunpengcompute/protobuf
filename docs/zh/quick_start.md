@@ -1,11 +1,13 @@
 # 快速入门
 
-执行本文档操作前确保已安装基于鲲鹏优化的Protocol Buffers，详细安装步骤请参见《[安装指南](./installation_guide.md)》。安装成功后，主要生成产物位于安装目录中（例如`/path/to/install/pb-bin`）。
+本文档介绍基于鲲鹏优化的Protobuf快速入门流程，涵盖创建.proto数据文件、使用protoc编译生成目标语言代码及使用生成代码完成编解码，适用于需要快速集成Protobuf的开发者。
+
+执行本文档操作前确保已安装基于鲲鹏优化的Protobuf，详细安装步骤请参见《[安装指南](./installation_guide.md)》。安装成功后，主要生成产物位于安装目录中（例如`/path/to/install/pb-bin`）。
 
 ```text
 /path/to/install/pb-bin/
 ├── bin/
-│   └── protoc                    # Protocol Buffers编译器
+│   └── protoc                    # Protobuf编译器
 ├── include/
 │   └── google/protobuf/          # C++头文件
 ├── lib/ 或 lib64/
@@ -206,3 +208,9 @@ int main() {
    ```bash
    ./example
    ```
+
+## 修订记录
+ 
+| 文档版本 | 发布日期 | 修改说明 |
+| :--- | :--- | :--- |
+| 01 | 2026-06-30 | 第一次正式发布。 |

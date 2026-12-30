@@ -12,11 +12,11 @@
 | CMake | 3.20或更高版本 | 构建工具 |
 | Bazel | 7.0+（可选） | 替代构建系统 |
 
-Protobuf 和 Abseil 要求 CMake 3.16 或更高版本。本指南的测试命令使用了 CMake 3.20 引入的 `ctest --test-dir`，因此完成本指南的构建、安装和测试流程需要 CMake 3.20 或更高版本。
+Protobuf和Abseil要求CMake 3.16或更高版本。本指南的测试命令使用了CMake 3.20引入的 `ctest --test-dir`，因此完成本指南的构建、安装和测试流程需要CMake 3.20或更高版本。
 
 ## 获取代码
 
-获取上游 Protobuf `v33.0`，下载并应用 BoostKit `master` 分支的鲲鹏优化补丁。
+获取上游Protobuf `v33.0`，下载并应用BoostKit `master` 分支的鲲鹏优化补丁。
 
 ```bash
 git clone --recursive -b v33.0 https://github.com/protocolbuffers/protobuf.git
@@ -65,7 +65,7 @@ git apply ../kunpeng_opti_v33.0.patch
 
 启用SVE2编译选项以充分发挥鲲鹏处理器的优化性能。
 
-不支持 SVE2 的处理器使用基础编译。
+不支持SVE2的处理器使用基础编译。
 
 1. 设置安装目录。
 
@@ -134,14 +134,14 @@ ls -la ${PROTOBUF_INSTALL_DIR}/lib*/libprotobuf*
 
 预期输出如下信息则安装成功。
 
-```text
+```output
 lrwxrwxrwx. 1 user user      26 Mar 20 12:19 libprotobuf-lite.so -> libprotobuf-lite.so.33.0.0
 -rwxr-xr-x. 1 user user 1138776 Mar 20 12:16 libprotobuf-lite.so.33.0.0
 lrwxrwxrwx. 1 user user      21 Mar 20 12:19 libprotobuf.so -> libprotobuf.so.33.0.0
 -rwxr-xr-x. 1 user user 4996960 Mar 20 12:16 libprotobuf.so.33.0.0
 ```
 
-编译和链接使用 Protobuf 的 C++ 程序时，建议使用 `pkg-config --cflags --libs protobuf` 获取所需的编译和链接参数。请将实际安装目录下的 `lib/pkgconfig` 或 `lib64/pkgconfig` 加入 `PKG_CONFIG_PATH`。完整示例请参见《[快速入门](./quick_start.md)》。
+编译和链接使用Protobuf的C++程序时，建议使用 `pkg-config --cflags --libs protobuf` 获取所需的编译和链接参数。请将实际安装目录下的 `lib/pkgconfig` 或 `lib64/pkgconfig` 加入 `PKG_CONFIG_PATH`。完整示例请参见《[快速入门](./quick_start.md)》。
 
 ## 运行测试
 
@@ -170,3 +170,9 @@ lrwxrwxrwx. 1 user user      21 Mar 20 12:19 libprotobuf.so -> libprotobuf.so.33
    ```bash
    TEST_TEMPDIR=$tmp ctest --test-dir build --progress --output-on-failure --parallel $(nproc)
    ```
+
+## 修订记录
+ 
+| 文档版本 | 发布日期 | 修改说明 |
+| :--- | :--- | :--- |
+| 01 | 2026-06-30 | 第一次正式发布。 |
